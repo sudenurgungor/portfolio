@@ -1,3 +1,9 @@
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: inherit;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
