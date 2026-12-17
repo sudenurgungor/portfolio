@@ -1,0 +1,95 @@
+.footer {
+  position: relative;
+  z-index: 3;
+  padding-inline: var(--portfolio-gutter);
+  --footer-ink: #261b3d;
+  --footer-muted: #514464;
+  --footer-accent: #633e9b;
+  --footer-divider: #9b76db;
+  background:
+    radial-gradient(ellipse at 78% 0%, rgb(156 110 233 / 0.2), transparent 59%),
+    linear-gradient(180deg, #ebe3fa, #f5f1fb);
+  color: var(--footer-ink);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+:global(.dark) .footer {
+  --footer-ink: #f8f5ff;
+  --footer-muted: #cfbfdf;
+  --footer-accent: #dbbfff;
+  --footer-divider: #c89aff;
+  background:
+    radial-gradient(ellipse at 77% 0%, rgb(122 62 206 / 0.29), transparent 61%),
+    linear-gradient(180deg, #170b2c, #0c0816);
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: var(--portfolio-width);
+  margin-inline: auto;
+  padding-block: 1.4rem;
+}
+
+.layout::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--footer-divider) 48%, transparent);
+  box-shadow: 0 0 11px -1px var(--footer-divider);
+  opacity: 0.65;
+  content: "";
+}
+
+.wordmark,
+.top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 0.22rem;
+}
+
+.wordmark {
+  justify-self: start;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.wordmark span, .wordmark:hover { color: var(--footer-accent); }
+
+.copyright {
+  color: var(--footer-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.top {
+  justify-self: end;
+  gap: 0.5rem;
+  color: var(--footer-muted);
+  font-size: 0.86rem;
+  font-weight: 580;
+}
+
+.top:hover { color: var(--footer-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark, .top { transition: color 160ms ease; }
+  .top svg { transition: translate 180ms ease; }
+  .top:is(:hover, :focus-visible) svg { translate: 0 -3px; }
+}
+
+@media (max-width: 640px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.35rem;
+    padding-block: 1.2rem;
+  }
+  .wordmark, .top { justify-self: center; }
+}

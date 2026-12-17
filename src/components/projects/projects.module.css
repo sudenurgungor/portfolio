@@ -1,0 +1,391 @@
+.section {
+  padding-inline: var(--portfolio-gutter);
+  scroll-margin-top: calc(5rem + clamp(0.55rem, 1.2vw, 1.25rem));
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 9vw, 8rem);
+  gap: clamp(1.25rem, 2vw, 2rem);
+  max-width: var(--portfolio-width);
+  margin-inline: auto;
+  border-top: 1px solid var(--border);
+}
+
+.content {
+  position: relative;
+  min-width: 0;
+  padding-block: clamp(3.5rem, 8svh, 6.5rem);
+  background: var(--background);
+}
+
+/* Keep copy above the companion while VELMORA's full-width backdrop paints below it. */
+.content > :not([data-velmora], [data-randevu-story], [data-cyberpulse-story]) {
+  position: relative;
+  z-index: 3;
+}
+
+.label {
+  color: var(--hero-accent);
+  font: 550 0.71rem/1.5 var(--font-geist-mono), monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.content h2 {
+  margin: 0.7rem 0 clamp(1.8rem, 4vw, 3.5rem);
+  font-size: clamp(2.25rem, 4vw, 4.3rem);
+  font-weight: 590;
+  line-height: 1.03;
+  letter-spacing: -0.059em;
+}
+
+.featured {
+  display: grid;
+  scroll-margin-top: calc(5rem + clamp(0.55rem, 1.2vw, 1.25rem));
+  grid-template-columns: minmax(0, 0.39fr) minmax(0, 0.61fr);
+  align-items: center;
+  gap: clamp(1.3rem, 3.3vw, 3.5rem);
+}
+
+.featured + .featured,
+[data-velmora] + .featured,
+[data-randevu-story] + .featured {
+  margin-top: clamp(2.65rem, 6vw, 6.25rem);
+  padding-top: clamp(2.65rem, 6vw, 6.25rem);
+  border-top: 1px solid var(--border);
+}
+
+.reversed { grid-template-columns: minmax(0, 0.61fr) minmax(0, 0.39fr); }
+.reversed > .info { grid-area: 1 / 2; }
+.reversed > .showcase { grid-area: 1 / 1; }
+
+.info { min-width: 0; }
+
+.category {
+  color: var(--hero-accent);
+  font-size: 0.78rem;
+  font-weight: 590;
+  letter-spacing: 0.035em;
+}
+
+.info > h3 {
+  margin: 0.5rem 0 1rem;
+  font: 400 clamp(2.55rem, 5.15vw, 5.4rem)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.055em;
+}
+
+.reversed .info > h3,
+.info > .cyberTitle {
+  font: 620 clamp(2.25rem, 4.4vw, 4.85rem)/1.06 var(--font-geist-sans), Arial, sans-serif;
+  letter-spacing: -0.06em;
+}
+
+.description {
+  max-width: 37ch;
+  color: var(--muted);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  line-height: 1.7;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.15rem 0;
+}
+
+.technologies li {
+  padding: 0.27rem 0.57rem;
+  border: 1px solid var(--border);
+  border-radius: 0.28rem;
+  color: var(--foreground);
+  font-size: 0.72rem;
+}
+
+.status {
+  margin-bottom: 1.15rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 46px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  color: var(--foreground);
+  font-size: 0.86rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.open svg { color: var(--hero-accent); }
+.open:hover { border-color: var(--primary); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.95rem; }
+
+.github,
+.liveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 580;
+}
+
+.github:hover,
+.liveLink:hover { color: var(--hero-accent); }
+
+.showcase {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 1.36;
+  border: 1px solid #d4c6b6;
+  border-radius: 0.72rem;
+  background: #ece3d6;
+  box-shadow: inset 0 0 50px rgb(105 78 50 / 0.08);
+}
+
+.showcase::before {
+  position: absolute;
+  inset: 4%;
+  z-index: -1;
+  background: #f5eee4;
+  border-radius: 50%;
+  filter: blur(40px);
+  content: "";
+}
+
+.browser,
+.phoneHome,
+.phoneProduct {
+  position: absolute;
+  transform: translate(var(--drift-x, 0px), var(--drift-y, 0px)) rotate(var(--tilt, 0deg));
+  transition: transform 260ms ease-out;
+}
+
+.browser {
+  top: 10%;
+  right: 5%;
+  width: 55%;
+  padding: 0 1px 1px;
+  border: 1px solid #5b4e42;
+  border-radius: 0.52rem;
+  background: #2e2925;
+  box-shadow: 0 12px 28px rgb(67 49 33 / 0.23);
+  --tilt: 1deg;
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: clamp(9px, 1.55vw, 15px);
+  padding-inline: 0.45rem;
+}
+
+.browserBar span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #aba092;
+}
+
+.showcase img { display: block; width: 100%; height: auto; }
+.browser img { border-radius: 0 0 0.42rem 0.42rem; }
+
+.phoneHome,
+.phoneProduct {
+  z-index: 1;
+  width: 21%;
+  padding: clamp(2px, 0.42vw, 6px);
+  border: 1px solid #65574a;
+  border-radius: clamp(6px, 1.2vw, 16px);
+  background: #25211e;
+  box-shadow: 0 9px 19px rgb(67 49 33 / 0.31), 1px 1px 1px rgb(255 251 245 / 0.58) inset;
+}
+
+.phoneHome { top: 18%; left: 6%; --tilt: -5deg; z-index: 2; }
+.phoneProduct { top: 31%; left: 27%; width: 20%; --tilt: 4deg; }
+.phoneHome img,
+.phoneProduct img { border-radius: clamp(3px, 0.73vw, 10px); }
+
+.appShowcase {
+  aspect-ratio: 1.22;
+  background: #dce4f1;
+  border-color: #bac7db;
+  box-shadow: inset 0 0 50px rgb(29 48 88 / 0.10);
+}
+
+.appShowcase::before { background: #edf1f9; }
+
+.appDashboard {
+  inset: 8% auto auto 7%;
+  width: 83%;
+  border-color: #263951;
+  background: #172337;
+  box-shadow: 0 13px 28px rgb(23 41 74 / 0.23);
+  --tilt: -1deg;
+}
+
+.appDashboard .browserBar span { background: #8294b3; }
+
+.appBooking {
+  inset: auto 6% 6% auto;
+  z-index: 1;
+  width: 50%;
+  border-color: #b3999a;
+  background: #f3e6e3;
+  box-shadow: 0 9px 26px rgb(50 43 64 / 0.19);
+  --tilt: 1.5deg;
+}
+
+.appBooking .browserBar span { background: #a57d81; }
+
+.cyberShowcase {
+  aspect-ratio: 1.24;
+  background: #142137;
+  border-color: #324660;
+  box-shadow: inset 0 0 46px rgb(5 10 23 / 0.35);
+}
+
+.cyberShowcase::before {
+  inset: 8% 12%;
+  background: #294864;
+}
+
+.cyberDashboard,
+.cyberOverview {
+  border-color: #425c79;
+  background: #172337;
+  box-shadow: 0 12px 26px rgb(5 10 23 / 0.55);
+}
+
+.cyberDashboard {
+  inset: 9% auto auto 6%;
+  width: 86%;
+}
+
+.cyberDashboard .browserBar span { background: #7194ad; }
+
+.cyberOverview {
+  inset: auto 6% 8% auto;
+  z-index: 1;
+  width: 53%;
+}
+
+.cyberOverview img { border-radius: 0.42rem; }
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(58rem, calc(100% - 1.25rem));
+  max-height: calc(100dvh - 1.25rem);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.dialog::backdrop { background: rgb(12 9 18 / 0.76); }
+
+.dialogHeader,
+.caption,
+.galleryActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.dialogHeader h3 { font-size: 1rem; font-weight: 620; }
+
+.iconButton,
+.galleryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  cursor: pointer;
+}
+
+.iconButton:hover,
+.galleryButton:hover { border-color: var(--primary); }
+
+.galleryFigure { margin-block: 0.85rem; }
+
+.galleryImage {
+  display: grid;
+  place-items: center;
+  height: min(64dvh, 42rem);
+  border-radius: 0.4rem;
+  background: var(--background);
+  touch-action: pan-y pinch-zoom;
+}
+
+.galleryImage img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(64dvh, 42rem);
+  object-fit: contain;
+}
+
+.caption {
+  min-height: 2.3rem;
+  padding-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.caption span:last-child {
+  flex: none;
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.galleryActions { border-top: 1px solid var(--border); padding-top: 0.7rem; }
+.original {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.original:hover { color: var(--primary); }
+
+@media (max-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rail { position: absolute; inset: 0 0 0 auto; width: clamp(4.5rem, 23vw, 8.25rem); pointer-events: none; }
+  .featured { grid-template-columns: minmax(0, 1fr); }
+  .reversed > .info,
+  .reversed > .showcase { grid-area: auto; }
+  .showcase { max-width: 42rem; width: 100%; }
+  .info > h3 { font-size: clamp(2.85rem, 9vw, 4.6rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browser, .phoneHome, .phoneProduct {
+    transform: rotate(var(--tilt, 0deg));
+    transition: none;
+  }
+}
