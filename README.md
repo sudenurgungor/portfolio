@@ -1,62 +1,44 @@
-# 🌐 Sude Güngör Portfolio
+# Sude Güngör · Software Engineering Portfolio
 
-A modern and fully responsive software engineering portfolio built with HTML, CSS and JavaScript.
+My personal portfolio presents selected work in web and mobile development, backend systems, and cybersecurity. The interface is in Turkish and includes project galleries, scroll-driven case studies, a professional timeline, and contact information.
 
-## 🚀 Live Demo
+## Featured work
 
-👉 https://sudenurgungor.github.io/portfolio/
+- **VELMORA** combines a Flutter shopping demo with a Next.js administration panel.
+- **RandevuPro** is a Flask appointment management application with separate customer, business owner, and employee views.
+- **CyberPulse** is my graduation project, a network intrusion detection and prevention system with a web monitoring dashboard.
 
----
+The additional work section features BELFORTİ EYEWEAR, AUREVA REAL ESTATE, and the EMBER BURGER digital menu demo.
 
-## ✨ Features
+## Built with
 
-- 🌍 English / Turkish language support
-- 📱 Fully responsive design
-- 🎨 Modern UI & smooth animations
-- 🖱️ Custom animated cursor
-- 💼 Project showcase
-- 📄 Downloadable CV
-- 📬 Contact section
+Next.js App Router, React, TypeScript, Tailwind CSS, GSAP, Three.js, and React Three Fiber. The site supports dark and light themes and reduced motion.
 
----
+## Run locally
 
-## 🛠️ Technologies
+Use Node.js 24 and npm.
 
-- HTML5
-- CSS3
-- JavaScript
-- Git
-- GitHub Pages
-
----
-
-## 📂 Project Structure
-
-```text
-portfolio/
-│
-├── assets/
-├── css/
-├── js/
-├── index.html
-└── README.md
+```sh
+npm ci
+npm run dev
 ```
 
----
+Open http://localhost:3000. Run the following checks before publishing changes.
 
-## 📸 Preview
+```sh
+npm run lint
+npm run build
+npx tsc --noEmit
+```
 
-![Portfolio Preview](preview.png)
+Use `npm run start` to preview the production build.
 
----
+## Netlify
 
-## 👩‍💻 About Me
+Use `npm run build` as the build command and `.next` as the publish directory. Netlify's Next.js adapter handles the App Router and image optimization. [Netlify Next.js setup](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/)
 
-I'm a Software Engineering graduate interested in Backend Development, Python and Cybersecurity.
+The canonical URL, sitemap, and social image URLs use Netlify's primary `URL` by default. Set `SITE_URL` in the build environment to use a different production HTTPS origin. Deploy previews and builds without a valid site URL are marked `noindex`.
 
----
+## Contact
 
-## 📬 Contact
-
-- 💼 LinkedIn: https://www.linkedin.com/in/sude-güngör-02212437b
-- 🐙 GitHub: https://github.com/sudenurgungor
+[GitHub](https://github.com/sudenurgungor) · [LinkedIn](https://www.linkedin.com/in/sudengungor/)
